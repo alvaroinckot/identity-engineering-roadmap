@@ -38,6 +38,21 @@ own, one level down: `<sub id> -.-> x["Label"]`, entry indented 6 spaces.
 Then run `python3 scripts/render_map.py` to redraw `assets/roadmap.png` from the map (needs
 Google Chrome) and commit the picture with the change.
 
+## Changelog and releases
+
+Every pull request that changes the roadmap (anything under `roadmap/`, `assets/` or
+`README.md`) adds a line to `CHANGELOG.md` under `## Unreleased`, the first section. Create
+that section if it is not there. Group lines under `### Added` or `### Changed` and start
+each with the area in bold. CI fails a content change that has no changelog entry.
+
+Maintainers cut a release when the unreleased changes are worth announcing:
+
+1. Rename `## Unreleased` to `## YYYY.MM (D Month YYYY)`, or `YYYY.MM.N` for a further
+   release in the same month.
+2. Put the counts printed by `python3 scripts/check.py` on the first line of the section.
+3. Merge. A workflow tags the merge commit and publishes a GitHub Release with that section
+   as its notes.
+
 ## Rules
 
 - Nothing from memory. Every statement of fact has a resource behind it, or the topic says
@@ -48,5 +63,6 @@ Google Chrome) and commit the picture with the change.
 - Versions are precise: OAuth 2.0 vs 2.1, SP 800-63-3 vs -4, WebAuthn Level 2 vs 3.
 - Concrete actors in examples ("a CI runner deploying to prod", "an agent reading a
   customer's calendar"), never foo/bar.
-- `python3 scripts/check.py` must pass. CI runs it on every pull request.
+- `python3 scripts/check.py` and `python3 scripts/changelog.py check` must pass. CI runs both
+  on every pull request.
 - Maintainers verify claims against the cited text before merging. Expect questions.
