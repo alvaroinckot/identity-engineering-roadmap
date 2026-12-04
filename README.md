@@ -9,7 +9,7 @@ Follow the spine top to bottom for the full trail, or jump to any area. Side bra
 
 ## The map
 
-![The Identity Engineering Roadmap: 14 areas, 86 topics and 54 sub-topics laid out as a learning path, with side detours for directories and secrets](assets/roadmap.png)
+![The Identity Engineering Roadmap: 14 areas, 87 topics and 67 sub-topics laid out as a learning path, with side detours for directories and secrets](assets/roadmap.png)
 
 <details>
 <summary>Text version of the map (Mermaid source)</summary>
@@ -31,7 +31,11 @@ flowchart TD
     c5 -.-> c5a["OPA & Rego"] --> c5b["Cedar"] --> c5c["OpenFGA"] --> c5d["Casbin"]
   end
   subgraph A04["04 · Tokens & cryptography"]
-    d1["JWT: JWS, JWE, JWK"] --> d2["JWT validation pitfalls & BCP"] --> d3["How JWT was born"] --> d4["Hashing & password storage"] --> d5["Keys, certificates & PKI"] --> d6["Post-quantum watch"]
+    d1["JWT: JWS, JWE, JWK"] --> d2["JWT validation pitfalls & BCP"] --> d3["How JWT was born"] --> d4["Hashing & password storage"] --> d7["Encryption & digital signatures"] --> d5["Keys, certificates & PKI"] --> d6["Post-quantum watch"]
+    d1 -.-> d1a["JOSE algorithms: alg, enc & fully-specified identifiers"]
+    d4 -.-> d4a["Hash functions: SHA-2, SHA-3 & BLAKE2"] --> d4b["MACs & key derivation: HMAC & HKDF"] --> d4c["Password hashing: Argon2id, scrypt, bcrypt & PBKDF2"] --> d4d["Salting, peppering & layered hashing"]
+    d7 -.-> d7a["Symmetric encryption & AEAD: AES-GCM & ChaCha20-Poly1305"] --> d7b["Key agreement & public-key encryption: ECDH, RSA-OAEP & HPKE"] --> d7c["Digital signatures: RSA, ECDSA & EdDSA"]
+    d6 -.-> d6a["Post-quantum standards: ML-KEM, ML-DSA & SLH-DSA"] --> d6b["Hybrid key exchange in TLS 1.3: RFC 10024"] --> d6c["Post-quantum tokens & certificates: JOSE, COSE & X.509"] --> d6d["Migration deadlines: NIST IR 8547 & EO 14412"] --> d6e["Lattice cryptanalysis & crypto agility"]
   end
   subgraph A05["05 · Identity protocols"]
     e1["Before OAuth"] --> e2["OAuth 2.x"] --> e3["OpenID Connect"] --> e4["SAML 2.0"] --> e5["Verifiable credentials"]
@@ -105,7 +109,7 @@ flowchart TD
 | 01 | [Primitives](roadmap/01-primitives/README.md) | identity, parties, accounts, identifiers & account linking, groups, subject vs. actor, authority & trust |
 | 02 | [Authentication](roadmap/02-authentication/README.md) | assurance levels, passwords, sessions (DBSC), MFA & step-up, account recovery, FIDO2/WebAuthn/passkeys |
 | 03 | [Authorization](roadmap/03-authorization/README.md) | RBAC, ABAC, ReBAC/Zanzibar, policy engines (OPA, Cedar, OpenFGA, Casbin), AuthZEN |
-| 04 | [Tokens & cryptography](roadmap/04-tokens-and-cryptography/README.md) | JWT/JOSE, validation, hashing, PKI, post-quantum |
+| 04 | [Tokens & cryptography](roadmap/04-tokens-and-cryptography/README.md) | JWT/JOSE & its algorithms, validation, hashing (SHA-2, SHA-3, BLAKE2, HMAC, HKDF, password hashing, salts & peppers), encryption (AEAD, key agreement, HPKE), signatures, PKI, post-quantum (ML-KEM, ML-DSA, SLH-DSA, hybrid TLS, PQ tokens & certificates, deadlines, crypto agility) |
 | 05 | [Identity protocols](roadmap/05-identity-protocols/README.md) | OAuth 2.x (grants, scopes & consent, PKCE, registration & metadata, JAR & PAR, token formats, DPoP & mTLS, security BCP, native/browser apps, FAPI), OpenID Connect (ID token, flows, CIBA, UserInfo, discovery & federation, logout), SAML 2.0, verifiable credentials (SD-JWT, OpenID4VC) |
 | 06 | [Directories & provisioning](roadmap/06-directories-and-provisioning/README.md) | LDAP, Active Directory, SCIM, multi-tenant SaaS, identity governance & access reviews, provisioning non-humans |
 | 07 | [Workload & agent identity](roadmap/07-workload-and-agent-identity/README.md) | SPIFFE, federation (Kubernetes, Sigstore), NHI, API keys, attestation, agent identity & protocols, web bots, XAA (MCP enterprise-managed auth, multi-hop continuation), WAG, WIMSE (architecture, WIT/WIC, WPT, HTTP Signatures, mTLS, AIMS) |

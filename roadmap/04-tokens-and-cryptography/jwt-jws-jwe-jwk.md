@@ -10,7 +10,8 @@ and exp are optional in the base spec, and when aud is present a recipient not n
 reject the token.
 
 A JSON claims set carried in signed (JWS) or encrypted (JWE) form, with keys represented as
-a JWK Set. Registered claims, header parameters, compact serialization.
+a JWK Set. Registered claims, header parameters, compact serialization. What the `alg` and
+`enc` values mean is its own sub-topic (→ [JOSE algorithms](jose-algorithms.md)).
 
 ## Resources
 
