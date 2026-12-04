@@ -9,7 +9,7 @@ Follow the spine top to bottom for the full trail, or jump to any area. Side bra
 
 ## The map
 
-![The Identity Engineering Roadmap: 14 areas, 87 topics and 67 sub-topics laid out as a learning path, with side detours for directories and secrets](assets/roadmap.png)
+![The Identity Engineering Roadmap: 14 areas, 87 topics and 69 sub-topics laid out as a learning path, with side detours for directories and secrets](assets/roadmap.png)
 
 <details>
 <summary>Text version of the map (Mermaid source)</summary>
@@ -77,6 +77,7 @@ flowchart TD
   end
   subgraph A13["13 · The practice: living off RFCs"]
     l1["How the IETF works"] --> l2["Reading a spec"] --> l3["Working groups to watch"] --> l4["Choosing an IdP: build, buy, certify"]
+    l3 -.-> l3a["OpenID Foundation working groups"] --> l3b["IETF working groups"]
   end
   subgraph A14["14 · Secrets & vaults"]
     m1["How a vault works"] --> m2["Dynamic secrets & rotation"] --> m3["Secret zero: vaults vs. workload identity"]
@@ -118,7 +119,7 @@ flowchart TD
 | 10 | [Zero trust & continuous access](roadmap/10-zero-trust-and-continuous-access/README.md) | SP 800-207, device posture, BeyondCorp, Shared Signals, CAEP, revocation |
 | 11 | [Threat modeling](roadmap/11-threat-modeling/README.md) | identity threat model, attack catalog, breach case studies, agentic threats |
 | 12 | [Regulations, frameworks & controls](roadmap/12-regulations-and-frameworks/README.md) | law vs standard vs control, ISO 27001 & 42001, SOC 2, OMB/NIST CSF/AI RMF, EU (GDPR, eIDAS 2.0, NIS2, DORA, PSD2, AI Act), PCI DSS & HIPAA, agentic control catalogs |
-| 13 | [The practice: living off RFCs](roadmap/13-standards-watch/README.md) | IETF, reading specs, working groups, choosing an IdP |
+| 13 | [The practice: living off RFCs](roadmap/13-standards-watch/README.md) | IETF, reading specs, working groups (OpenID Foundation, IETF), choosing an IdP |
 | 14 | [Secrets & vaults](roadmap/14-secrets-and-vaults/README.md) | vaults, dynamic secrets, secret zero |
 
 ## How to read a topic

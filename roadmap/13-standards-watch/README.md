@@ -8,6 +8,8 @@ and where to watch.
 1. [How the IETF works](how-the-ietf-works.md)
 2. [Reading a spec](reading-a-spec.md)
 3. [Working groups to watch](working-groups-to-watch.md)
+   1. [OpenID Foundation working groups](openid-foundation-working-groups.md)
+   2. [IETF working groups](ietf-working-groups.md)
 4. [Choosing an IdP: build, buy, certify](choosing-an-idp.md)
 
 ## What AI agents change
