@@ -4,7 +4,7 @@
 another agent, and each protocol picks a different identity model. MCP reuses OAuth 2.1: a
 protected MCP server is the OAuth resource server, the MCP client is the OAuth client, and the
 client presents an access token from an authorization server the server points it at. AAuth, an
-individual Internet-Draft and not a standard, gives the agent its own identifier and signing
+individual Internet-Draft with an OpenID Foundation working group and not a standard, gives the agent its own identifier and signing
 key, signs every HTTP request instead of sending a bearer token, and carries the user's
 delegation inside the protocol. A2A covers one agent calling another: the called agent
 publishes an Agent Card listing the standard HTTP authentication schemes it accepts and adds no
