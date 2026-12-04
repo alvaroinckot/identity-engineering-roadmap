@@ -135,6 +135,12 @@ Some topics have sub-topics: the parts of one thing (OAuth 2.x has its grants, P
 security BCP). They hang off their topic on the map and sit indented under it in the area page. A sub-topic can
 have parts of its own, one level down (Client registration: manual, RFC 7591, CIMD).
 
+## Releases
+
+The roadmap is versioned by date. Each release is a tagged snapshot, named `YYYY.MM`, with
+notes on what was added and changed. See [CHANGELOG.md](CHANGELOG.md) or the
+[releases page](https://github.com/alvaroinckot/identity-engineering-roadmap/releases).
+
 ## Contributing
 
 Add a resource, fix wording, or propose a topic. See [CONTRIBUTING.md](CONTRIBUTING.md).

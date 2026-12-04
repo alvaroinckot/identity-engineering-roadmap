@@ -1,0 +1,25 @@
+name: release
+# Publishes a GitHub Release when CHANGELOG.md on main gains a version that has none yet.
+on:
+  push:
+    branches: [main]
+    paths: [CHANGELOG.md]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the newest changelog version if it is not released yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(python3 scripts/changelog.py version)"
+          if gh release view "$version" >/dev/null 2>&1; then
+            echo "$version is already released"
+            exit 0
+          fi
+          python3 scripts/changelog.py notes "$version" > "$RUNNER_TEMP/notes.md"
+          gh release create "$version" --target "$GITHUB_SHA" --title "$version" \
+            --notes-file "$RUNNER_TEMP/notes.md"

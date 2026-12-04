@@ -8,4 +8,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: python3 scripts/check.py
+      - name: Changelog is valid, and a content change has an entry
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            python3 scripts/changelog.py check --base "origin/$BASE_REF"
+          else
+            python3 scripts/changelog.py check
+          fi
