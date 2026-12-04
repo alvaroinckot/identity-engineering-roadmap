@@ -18,6 +18,7 @@ mentions agents.
 
 - [@official@IETF draft — Transaction Tokens](https://datatracker.ietf.org/doc/draft-ietf-oauth-transaction-tokens/)
 - [@official@IETF draft — OAuth Identity and Authorization Chaining Across Domains](https://datatracker.ietf.org/doc/draft-ietf-oauth-identity-chaining/)
+- [@official@IETF draft — Identity Continuation Assertion for OAuth 2.0 Token Exchange (complements identity chaining for multi-hop ID-JAG)](https://datatracker.ietf.org/doc/draft-mcguinness-oauth-id-continuation-assertion/)
 
 ---
 
